@@ -4,3 +4,4 @@ author: Ace Of Spade and FFW
 version: 1.0
 minGameVersion: 154
 description: Makes units have cat ears :3
+hidden: true
