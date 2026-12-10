@@ -1,0 +1,36 @@
+name: Build test mod ZIP
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate mod structure
+        run: |
+          test -f mod.hjson
+          test -f icon.png
+          test -d sprites-override/units
+          echo "Mod structure is present."
+
+      - name: Package installable ZIP
+        run: |
+          zip -r cat-ears-addition-test.zip mod.hjson icon.png sprites-override
+
+      - name: Upload test ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: cat-ears-addition-test
+          path: cat-ears-addition-test.zip
+          if-no-files-found: error
+          retention-days: 14
